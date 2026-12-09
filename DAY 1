@@ -39,40 +39,68 @@ class Solution {
     }
 
 
-Leetcode 189
-rotate array
+Question 3 
+Rotate Array by K 
+Leetcode 189 
+Brute fore 
 class Solution {
     public void rotate(int[] nums, int k) {
         int n = nums.length;
+
         k = k % n;
-        for (int step = 0; step < k; step++) {
+        
+        for(int i = 0; i < k; i++) {
             int last = nums[n - 1];
-            for (int i = n - 1; i > 0; i--) {
-                nums[i] = nums[i - 1]; 
+
+            for(int j = n - 1; j > 0; j--) {
+                nums[j] = nums[j-1];
             }
             nums[0] = last;
         }
     }
 }
-
-
-leetcode 238
-product of array except self
+Optimal Appraoch 
 class Solution {
-    public int[] productExceptSelf(int[] nums) {
+    public void rotate(int[] nums, int k) {
+
         int n = nums.length;
-        int[] answer = new int[n];
-        for (int i = 0; i < n; i++) {
-            int product = 1;
-            for (int j = 0; j < n; j++) {
-                if (j != i) {
-                    product *= nums[j];
-                }
-            }
-            answer[i] = product;
+        k = k % n;
+
+        reverse(nums, 0, n - 1);
+        reverse(nums, 0, k - 1);
+        reverse(nums, k, n - 1);
+        
+    }
+
+    private void reverse(int[] nums, int i, int j) {
+        while(i < j) {
+            int temp = nums[i];
+            nums[i] = nums[j];
+            nums[j] = temp;
+            i++;
+            j--;
         }
-        return answer;
     }
 }
 
+Product of array except self
+leetcode -- 238
+Brute force 
+class Solution {
+    public int[] productExceptSelf(int[] nums) {
+        int n = nums.length;
+        int[] ans = new int[n];
+        for(int i = 0; i < n; i++) {
+            int product = 1;
+            for(int j = 0; j < n; j++) {
+                if( i != j) {
+                    product = product * nums[j];
+                }
+            }
+            ans[i] = product;
+        }
+    return ans;
+
+    }
+}
 
